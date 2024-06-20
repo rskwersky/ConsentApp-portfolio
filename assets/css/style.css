@@ -53,3 +53,65 @@ body {
     text-align: center;
     line-height: 46px; /* Vertically center the text */
 }
+
+#logo {
+    position: absolute;
+    top: 2px;
+    left: 8px;
+}
+
+#consent-form-title {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'rig-sans', sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    font-size: 22px;
+    color: #010A52
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0px; 
+    padding: 10px; 
+}
+
+.nav-button {
+    font-family: 'rig-sans', sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    font-size: 16px;
+    background-color: white; 
+    color: #00109E; 
+    border: 3px solid #00109E;
+    border-radius: 8px; 
+    padding: 10px 20px;
+    font-size: 16px; 
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s; 
+    flex: 1; 
+    display: flex;
+    max-width: 125px; 
+    text-align: center; 
+    justify-content: center; /* Center text horizontally */
+    align-items: center; /* Center text vertically */
+
+}
+
+.nav-button.done {
+    background-color: #00109E; 
+    color: white; 
+    border: 3px solid #00109E;
+
+}
+
+.nav-button.active {
+    border: 4px solid #FFDE88; /* Border color for the active button */
+    background-color: darkblue; /* Background color for the active button */
+    color: white; /* Text color for the active button */
+    box-shadow: 2px 2px 5px #FFDE88;
+}
