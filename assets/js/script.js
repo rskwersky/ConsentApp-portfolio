@@ -1,23 +1,47 @@
 document.addEventListener('DOMContentLoaded', function () {
+
+
+
     const darkModeToggle = document.getElementById('mode');
     const mode = document.getElementById('mode');
     const repeat = document.getElementById('repeat');
     const logo = document.getElementById('largelogo');
 
     console.log(darkModeToggle);
+
+    let changeSrc = function(element, source) {
+        if (element !== null) {
+            element.src = source
+        }
+    }
+
+    let switchDark = function(setDarkMode) {
+        if (setDarkMode) {
+            changeSrc(mode, "assets/img/lightmode.svg");
+            changeSrc(repeat, "assets/img/dark-repeat.svg");
+            changeSrc(logo, "assets/img/darklargelogo.svg");
+            document.body.classList.add('dark-mode');
+            
+        } else {
+            changeSrc(mode, "assets/img/darkmode.svg");
+            changeSrc(repeat, "assets/img/repeat.svg");
+            changeSrc(logo, "assets/img/largelogo.svg");
+            document.body.classList.remove('dark-mode');
+        }
+        sessionStorage.setItem('dark-mode', (setDarkMode));
+    }
+    let state = sessionStorage.getItem('dark-mode')
+    console.log("switching state", state)
+    switchDark(state === "true");
+
+
+
     darkModeToggle.addEventListener('click', function () {
         console.log('dark mode button clicked');
-        document.body.classList.toggle('dark-mode');
+        switchDark(!(document.body.classList.contains('dark-mode')));
         
-        if (document.body.classList.contains('dark-mode')) {
-            mode.src = "assets/img/lightmode.svg";
-            repeat.src = "assets/img/dark-repeat.svg";
-            logo.src = "assets/img/largelogo.svg";
-        } else {
-            mode.src = "assets/img/darkmode.svg";
-            repeat.src = "assets/img/repeat.svg";
-            logo.src = "assets/img/darklargelogo.svg";
-        }
     });
 });
+
+
 
