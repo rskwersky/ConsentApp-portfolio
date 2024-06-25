@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="https://use.typekit.net/lza3hhk.css">
     <script type="module" src="./script.js"></script>
     <script type="text/javascript" src="./darkmode.js"></script>
+    <script type="application/javascript" src="assets/js/subtitles.js"></script>
     <title>Introduction</title>
 </head>
 <body>
@@ -54,9 +55,11 @@
           </video>
         </div>
       </div>
-      <track id="subtitles" src="assets/subtitles/01_intro.srt" kind="subtitles" srclang="en" label="English">
       <div id="signs">sign ‘YES’ to continue <br> sign ‘AGAIN’ to repeat the video</div>
-      <div id="transcript">Transcript</div>
+      <div id="transcript">
+        Transcript
+        <track id="subtitles" src="assets/subtitles/01_intro.srt" kind="subtitles" srclang="en" label="English">
+      </div>
       
       <div hidden id="configuration" startrecognizer="true" nextpage="voluntary.html"></div>
       <div hidden id='stats_output' class="stats_output"></div>
