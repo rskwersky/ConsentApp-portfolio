@@ -1,66 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="https://use.typekit.net/lza3hhk.css">
-    <script type="module" src="./script.js"></script>
-    <script type="text/javascript" src="./darkmode.js"></script>
-    <title>Introduction</title>
+    <title>IFrame Demo</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
 </head>
 <body>
-  <section id="bodySection" class="invisible"> 
-    <div id="container1">
-        <div id="header">
-          <div id="menu-bar">
-            <a href="newform.html"><img id="logo" src="assets/img/logo-light.svg"></a>
-              <div id="consent-form-title">Consent Form for Hypoxia Study</div>
-              <div id="menu-bar-content">
-                <img id="repeat" src="assets/img/repeat.svg">
-                <img id="mode" src="assets/img/darkmode.svg">
-                <a href="newform.html"><button class="exit-button">exit survey</button></a>
-              </div>
-          </div>
-          </div>
-        </div>
-        <div class="button-container">
-          <button class="nav-button done active" id="btn-introduction">Introduction</button>
-          <button class="nav-button" id="btn-voluntary">Voluntary</button>
-          <button class="nav-button" id="btn-purpose">Purpose</button>
-          <button class="nav-button" id="btn-procedure">Procedure</button>
-          <button class="nav-button" id="btn-duration">Duration</button>
-          <button class="nav-button" id="btn-risks">Risks</button>
-          <button class="nav-button" id="btn-benefits">Benefits</button>
-          <button class="nav-button" id="btn-confidentiality">Confidentiality</button>
-          <button class="nav-button" id="btn-compensation">Compensation</button>
-          <button class="nav-button" id="btn-contact">Contact</button>
-          <button class="nav-button" id="btn-signature">Signature</button>
-      </div>
-      <div class="parent-container">
-        <div class="box-container">
-          <div id="video-box1"></div>
-          <div class="side-container">
-            <div id="transcript-box"></div>
-            <div id="webcam-box">
-              <video id="webcam" autoplay playsinline></video>
-              <canvas class="output_canvas" id="output_canvas" width="400" height="220"></canvas>
-            </div>
-          </div>
-          <video id="video-overlay" width="800" height="600" controls>
-            <source src="assets/video/01_intro.mp4" type="video/mp4">
-            <source src="assets/video/01-intro.ogg" type="video/ogg">
-          Your browser does not support the video tag.
-          </video>
-        </div>
-      </div>
-      <track id="subtitles" src="assets/subtitles/01_intro.srt" kind="subtitles" srclang="en" label="English">
-      <div id="signs">sign ‘YES’ to continue <br> sign ‘AGAIN’ to repeat the video</div>
-      <div id="transcript">Transcript</div>
-      
-      <div hidden id="configuration" startrecognizer="true" nextpage="voluntary.html"></div>
-      <div hidden id='stats_output' class="stats_output"></div>
-      <div hidden id='gesture_output' class="gesture_output">TEST</div>
-    </section>
+    <iframe src="page2.html"></iframe>
 </body>
 </html>
