@@ -296,12 +296,13 @@ async function predictWebcam() {
         //TODO: change the color
         for (const landmarks of results.landmarks) {
             drawingUtils.drawConnectors(landmarks, GestureRecognizer.HAND_CONNECTIONS, {
-                color: "#00FF00",
+                color: "#4617FF",
                 lineWidth: 5
             });
             drawingUtils.drawLandmarks(landmarks, {
-                color: "#FF0000",
-                lineWidth: 2
+                color: "#00FFFF",
+                lineWidth: 2,
+                radius: 3,
             });
         }
     }
