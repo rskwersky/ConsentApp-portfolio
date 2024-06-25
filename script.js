@@ -1,49 +1,5 @@
 import { GestureRecognizer, FilesetResolver, DrawingUtils, } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest";
 
-document.addEventListener('DOMContentLoaded', function () {
-
-    const darkModeToggle = document.getElementById('mode');
-    const mode = document.getElementById('mode');
-    const repeat = document.getElementById('repeat');
-    const logo = document.getElementById('largelogo');
-
-    console.log(darkModeToggle);
-
-    let changeSrc = function(element, source) {
-        if (element !== null) {
-            element.src = source
-        }
-    }
-
-    let switchDark = function(setDarkMode) {
-        if (setDarkMode) {
-            changeSrc(mode, "assets/img/lightmode.svg");
-            changeSrc(repeat, "assets/img/dark-repeat.svg");
-            changeSrc(logo, "assets/img/darklargelogo.svg");
-            document.body.classList.add('dark-mode');
-            
-        } else {
-            changeSrc(mode, "assets/img/darkmode.svg");
-            changeSrc(repeat, "assets/img/repeat.svg");
-            changeSrc(logo, "assets/img/largelogo.svg");
-            document.body.classList.remove('dark-mode');
-        }
-        sessionStorage.setItem('dark-mode', (setDarkMode));
-    }
-    let state = sessionStorage.getItem('dark-mode')
-    console.log("switching state", state)
-    switchDark(state === "true");
-
-
-
-    darkModeToggle.addEventListener('click', function () {
-        console.log('dark mode button clicked');
-        switchDark(!(document.body.classList.contains('dark-mode')));
-        
-    });
-});
-
-
 //import { loadCaptions, getSelectedVideo, removeExtension, } from './drrp.js';
 const bodySection = document.getElementById("bodySection");
 let gestureRecognizer;
@@ -262,13 +218,15 @@ const statsOutput = document.getElementById("stats_output");
 function hasGetUserMedia() {
     return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
 }
+const configurationDiv = document.getElementById("configuration")
+
 if (hasGetUserMedia()) {
     //let videoFile = getSelectedVideo();
     //if ((videoFile != null) && (videoFile != ''))
         //getTranscriptFromSRT(videoFile + '.srt');
 
     
-    if (document.getElementById("configuration").getAttribute("startrecognizer")) { 
+    if (configurationDiv.getAttribute("startrecognizer")) { 
         console.log("enabling camera automagically")
         enableCam()
     } else {
@@ -320,7 +278,7 @@ async function predictWebcam() {
     if (runningMode === "IMAGE") {
         runningMode = "VIDEO";
         await gestureRecognizer.setOptions({ runningMode: "VIDEO", numHands: 2 });
-        document.getElementById('webcamDiv').style.visibility = "visible";
+        document.getElementById('webcam-box').style.visibility = "visible";
     }
     let nowInMs = Date.now();
     if (video.currentTime !== lastVideoTime) {
@@ -401,7 +359,21 @@ async function predictWebcam() {
                 }
             });
             if (foundMatch) {
-                window.alert(finalSign);
+                //window.alert(finalSign);
+                switch(finalSign) {
+                    case "yes":
+                        location.assign(configurationDiv.getAttribute("nextpage"));
+                        break;
+                    case "no":
+                        location.assign("newform.html");
+                        break;
+                    case "agreement":
+                        location.assign("signature.html");
+                        break;
+                    case "again":
+                        document.getElementById('video-overlay').currentTime = 0;
+                        break;
+                }
                 console.log("found match");
                 left = [];
                 right = [];

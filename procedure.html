@@ -6,9 +6,11 @@
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="https://use.typekit.net/lza3hhk.css">
     <script type="module" src="./script.js"></script>
-    <title>Introduction</title>
+    <script type="text/javascript" src="./darkmode.js"></script>
+    <title>Procedure</title>
 </head>
 <body>
+  <section id="bodySection" class="invisible"> 
     <div id="container1">
         <div id="header">
           <div id="menu-bar">
@@ -40,7 +42,10 @@
           <div id="video-box1"></div>
           <div class="side-container">
             <div id="transcript-box"></div>
-            <div id="webcam-box"></div>
+            <div id="webcam-box">
+              <video id="webcam" autoplay playsinline></video>
+              <canvas class="output_canvas" id="output_canvas" width="400" height="220"></canvas>
+            </div>
           </div>
           <video id="video-overlay" width="800" height="600" controls>
             <source src="assets/video/04_procedure.mp4" type="video/mp4">
@@ -49,10 +54,14 @@
           </video>
         </div>
       </div>
+      <track id="subtitles" src="assets/subtitles/04_procedure.srt" kind="subtitles" srclang="en" label="English">
       <div id="signs">sign ‘YES’ to continue <br> sign ‘AGAIN’ to repeat the video</div>
       <div id="transcript">Transcript</div>
       
+      <div hidden id="configuration" startrecognizer="true" nextpage="duration.html"></div>
+      <div hidden id='stats_output' class="stats_output"></div>
+      <div hidden id='gesture_output' class="gesture_output">TEST</div>
 
-      <script src="script.js"></script>
+      
 </body>
 </html>

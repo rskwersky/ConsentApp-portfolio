@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="https://use.typekit.net/lza3hhk.css">
     <script type="module" src="./script.js"></script>
+    <script type="text/javascript" src="./darkmode.js"></script>
     <title>Introduction</title>
 </head>
 <body>
@@ -43,7 +44,7 @@
             <div id="transcript-box"></div>
             <div id="webcam-box">
               <video id="webcam" autoplay playsinline></video>
-              <canvas class="output_canvas" id="output_canvas" width="500" height="300" style="position: absolute; left: 0px; top: 0px;"></canvas>
+              <canvas class="output_canvas" id="output_canvas" width="400" height="220"></canvas>
             </div>
           </div>
           <video id="video-overlay" width="800" height="600" controls>
@@ -57,7 +58,9 @@
       <div id="signs">sign ‘YES’ to continue <br> sign ‘AGAIN’ to repeat the video</div>
       <div id="transcript">Transcript</div>
       
-      <div hidden id="configuration" startrecognizer="true"></div>
+      <div hidden id="configuration" startrecognizer="true" nextpage="voluntary.html"></div>
+      <div hidden id='stats_output' class="stats_output"></div>
+      <div hidden id='gesture_output' class="gesture_output">TEST</div>
     </section>
 </body>
 </html>
