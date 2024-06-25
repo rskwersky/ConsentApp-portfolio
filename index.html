@@ -5,10 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="https://use.typekit.net/lza3hhk.css">
-    <script type="text/javascript" src="assets/js/script.js"></script>
+    <script type="module" src="./script.js"></script>
     <title>Introduction</title>
 </head>
 <body>
+  <section id="bodySection" class="invisible"> 
     <div id="container1">
         <div id="header">
           <div id="menu-bar">
@@ -40,7 +41,10 @@
           <div id="video-box1"></div>
           <div class="side-container">
             <div id="transcript-box"></div>
-            <div id="webcam-box"></div>
+            <div id="webcam-box">
+              <video id="webcam" autoplay playsinline></video>
+              <canvas class="output_canvas" id="output_canvas" width="500" height="300" style="position: absolute; left: 0px; top: 0px;"></canvas>
+            </div>
           </div>
           <video id="video-overlay" width="800" height="600" controls>
             <source src="assets/video/01_intro.mp4" type="video/mp4">
@@ -49,10 +53,11 @@
           </video>
         </div>
       </div>
+      <track id="subtitles" src="assets/subtitles/01_intro.srt" kind="subtitles" srclang="en" label="English">
       <div id="signs">sign ‘YES’ to continue <br> sign ‘AGAIN’ to repeat the video</div>
       <div id="transcript">Transcript</div>
       
-
-      <script src="script.js"></script>
+      <div hidden id="configuration" startrecognizer="true"></div>
+    </section>
 </body>
 </html>
