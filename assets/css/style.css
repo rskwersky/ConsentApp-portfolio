@@ -85,6 +85,33 @@ body {
 
 }
 
+#closed {
+    position: absolute;
+    top: 667px;
+    left: 808px;
+    width: 78px;
+    height: 50px;
+    display: block;
+
+}
+
+#open {
+    position: absolute;
+    top: 650px;
+    left: 800px;
+    width: 93px;
+    height: 84px;
+}
+
+#closed {
+    z-index: 10;
+    display: block;
+}
+
+#open {
+    z-index: 9;
+    display: none;
+}
 
 #webcam-box {
     position: relative;

@@ -4,6 +4,9 @@ document.addEventListener('DOMContentLoaded', function () {
     const mode = document.getElementById('mode');
     const repeat = document.getElementById('repeat');
     const logo = document.getElementById('largelogo');
+    const video = document.getElementById('video-overlay');
+    const openEye = document.getElementById('open');
+    const closedEye = document.getElementById('closed');
 
     console.log(darkModeToggle);
 
@@ -36,7 +39,18 @@ document.addEventListener('DOMContentLoaded', function () {
 
     darkModeToggle.addEventListener('click', function () {
         console.log('dark mode button clicked');
-        switchDark(!(document.body.classList.contains('dark-mode')));
+        switchDark(!(document.body.classList.contains('dark-mode')));   
+    });
+
+    video.addEventListener('timeupdate', function () {
+        const halfwayPoint = video.duration / 2;
         
+        if (video.currentTime >= halfwayPoint) {
+            closedEye.style.display = 'none';
+            openEye.style.display = 'block';
+        } else {
+            closedEye.style.display = 'block';
+            openEye.style.display = 'none';
+        }
     });
 });
