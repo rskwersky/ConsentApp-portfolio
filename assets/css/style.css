@@ -4,7 +4,7 @@ body {
     font-family: 'rig-sans', sans-serif; /* Replace 'your-font' with actual font */
     background-color: white;
     color: #010A52;
-    /*overflow: hidden; */
+    overflow: hidden; 
 }
 
 #header {
@@ -476,4 +476,3 @@ body.dark-mode .next-button {
     background-color: #E7EAFF;
 
 }
-

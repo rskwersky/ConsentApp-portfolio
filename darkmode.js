@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     video.addEventListener('timeupdate', function () {
-        const halfwayPoint = video.duration / 2;
+        const halfwayPoint = video.duration / 4;
         
         if (video.currentTime >= halfwayPoint) {
             closedEye.style.display = 'none';
@@ -53,4 +53,25 @@ document.addEventListener('DOMContentLoaded', function () {
             openEye.style.display = 'none';
         }
     });
+
+    const videoElement = document.getElementById('video-overlay');
+    const outputCanvas = document.getElementById('output_canvas');
+    const signsText = document.getElementById('signs');
+
+// Hide the canvas initially
+    outputCanvas.style.visibility = 'hidden';
+    signsText.style.visibility = 'hidden';
+
+    videoElement.addEventListener('loadedmetadata', () => {
+    const halfwayPoint = videoElement.duration / 4;
+
+    videoElement.addEventListener('timeupdate', () => {
+    if (videoElement.currentTime >= halfwayPoint) {
+      // Show the canvas
+      outputCanvas.style.visibility = 'visible';
+      signsText.style.visibility = 'visible';
+
+    }
+  });
+});
 });
