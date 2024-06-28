@@ -7,9 +7,10 @@
     <link rel="stylesheet" href="https://use.typekit.net/lza3hhk.css">
     <script type="module" src="./script.js"></script>
     <script type="text/javascript" src="./darkmode.js"></script>
-    <title>Introduction</title>
+    <title>Signature</title>
 </head>
 <body>
+  <section id="bodySection" class="invisible"> 
     <div id="container1">
         <div id="header">
           <div id="menu-bar">
@@ -42,6 +43,8 @@
           <div class="side-container">
             <div id="transcript-box"></div>
             <div id="webcam-box"></div>
+            <video id="webcam" autoplay playsinline></video>
+              <canvas class="output_canvas" id="output_canvas" width="400" height="220"></canvas>
           </div>
           <video id="video-overlay" width="800" height="600" controls>
             <source src="assets/video/11_signature.mp4" type="video/mp4">
@@ -50,8 +53,13 @@
           </video>
         </div>
       </div>
-      <div id="signs">sign ‘YES’ to continue <br> sign ‘AGAIN’ to repeat the video</div>
+      <track id="subtitles" src="assets/subtitles/11_signature.srt" kind="subtitles" srclang="en" label="English">
+      <div id="signs">sign ‘CONSENT’ to continue <br> sign ‘AGAIN’ to repeat the video</div>
       <div id="transcript">Transcript</div>
       
+      <div hidden id="configuration" startrecognizer="true" nextpage="signature.html"></div>
+      <div hidden id='stats_output' class="stats_output"></div>
+      <div hidden id='gesture_output' class="gesture_output">TEST</div>
+    </section>
 </body>
 </html>
