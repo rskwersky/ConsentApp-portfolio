@@ -12,24 +12,8 @@ You have watched all of the informed consent videos, as well as had the opportun
 
 4
 00:00:25.000 --> 00:00:30.400
- If you do not want to participate, you must sign this exactly: “STOP.”
+ If you do not want to participate, you must sign this exactly: "NO.”
 
 5
 00:00:30.500 --> 00:00:33.900
  The app will recognize and record your response.
-
-6
-00:00:33.900 --> 00:00:37.300 @
-If you understand this section then sign "Yes".
-
-7
-00:00:37.300 --> 00:00:40.500
-It will go to the next section.
-
-8
-00:00:40.500 --> 00:00:45.400
-If you want to repeat the previous section of the video,
-
-9
-00:00:45.400 --> 00:00:49.000
-then sign "Back" to go to the previous section.

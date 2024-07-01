@@ -380,7 +380,7 @@ async function predictWebcam() {
                         break;
                     case "agreement":
                         console.log("User signed 'agreement'");
-                        location.assign("signature.html");
+                        location.assign("initial.html");
                         break;
                     case "again":
                         console.log("User signed 'again'");
