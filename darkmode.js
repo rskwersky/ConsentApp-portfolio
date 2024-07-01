@@ -42,6 +42,11 @@ document.addEventListener('DOMContentLoaded', function () {
         switchDark(!(document.body.classList.contains('dark-mode')));   
     });
 
+    repeat.addEventListener('click', function () {
+        console.log('repeat button clicked');
+        document.getElementById('video-overlay').currentTime = 0;
+    });
+
     video.addEventListener('timeupdate', function () {
         const halfwayPoint = video.duration / 4;
         

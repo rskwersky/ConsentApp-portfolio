@@ -217,7 +217,7 @@ a {
 }
 
 .caption.highlight {
-    background-color: #F2AE00;
+    background-color: #F2AE0080;
 }
 
 .exit-button {
@@ -475,4 +475,8 @@ body.dark-mode .next-button {
     color: #151A43BF; 
     background-color: #E7EAFF;
 
+}
+
+body.dark-mode .caption.highlight {
+    background-color: #F2AE0080;
 }

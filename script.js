@@ -361,22 +361,35 @@ async function predictWebcam() {
                 }
             });
             if (foundMatch) {
-                //window.alert(finalSign);
-                switch(finalSign) {
+                console.log("Match found: " + finalSign);
+                switch (finalSign) {
                     case "yes":
+                        console.log("User signed 'yes'");
                         location.assign(configurationDiv.getAttribute("nextpage"));
                         break;
                     case "no":
-                        location.assign("newform.html");
+                        console.log("User signed 'no'");
+                        if (confirm("Are you sure you want to exit the survey?")) {
+                            location.assign("newform.html");
+                        } else {
+                            console.log("User chose to stay on the survey");
+                            // Handle case where user decides to stay
+                            // Example: reset video or clear inputs
+                            document.getElementById('video-overlay').currentTime = 0;
+                        }
                         break;
                     case "agreement":
+                        console.log("User signed 'agreement'");
                         location.assign("signature.html");
                         break;
                     case "again":
+                        console.log("User signed 'again'");
                         document.getElementById('video-overlay').currentTime = 0;
                         break;
+                    default:
+                        console.log("Unknown sign detected");
                 }
-                console.log("found match");
+                console.log("Resetting left and right arrays");
                 left = [];
                 right = [];
             }
