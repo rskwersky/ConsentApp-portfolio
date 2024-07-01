@@ -177,6 +177,29 @@ a {
 }
 
 
+@keyframes fadeButton {
+    0% {
+        background-color: red;
+    }
+    50% {
+        background-color: pink;
+    }
+    100% {
+        background-color: red;
+    }
+}
+
+.record-button-fading {
+    animation: fadeButton 2s infinite;
+    animation-play-state: running;
+    color: white;
+}
+
+.record-button-stopped {
+    background-color: blue;
+    color: white;
+}
+
 /* Optional: Add some spacing */
 #video-box1, .side-container {
     margin: 10px; /* Adjust spacing as necessary */
