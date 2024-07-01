@@ -1,4 +1,4 @@
-import { GestureRecognizer, FilesetResolver, DrawingUtils, } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest";
+import { DrawingUtils, FilesetResolver, GestureRecognizer, } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest";
 
 //import { loadCaptions, getSelectedVideo, removeExtension, } from './drrp.js';
 const bodySection = document.getElementById("bodySection");
@@ -273,7 +273,7 @@ let left = [];
 let right = [];
 
 async function predictWebcam() {
-    console.log("printing webcam")
+    //console.log("printing webcam")
     const webcamElement = document.getElementById("webcam");
     if (runningMode === "IMAGE") {
         runningMode = "VIDEO";
@@ -362,6 +362,9 @@ async function predictWebcam() {
             });
             if (foundMatch) {
                 console.log("Match found: " + finalSign);
+                let videoElement = document.getElementById("video-overlay");
+                console.log(videoElement);
+                let halfwayPoint = videoElement.duration / 4;
                 if (videoElement.currentTime >= halfwayPoint) {
                     switch (finalSign) {
                         case "yes":
@@ -389,15 +392,16 @@ async function predictWebcam() {
                             console.log("Unknown sign detected");
                     }
                 }
+                console.log("Resetting left and right arrays");
+                left = [];
+                right = [];
             }
-            console.log("Resetting left and right arrays");
-            left = [];
-            right = [];
+
         }
         else {
             console.log("no matches :(");
         }
-        loop_count = 0;
+        
     }
     loop_count++;
 
