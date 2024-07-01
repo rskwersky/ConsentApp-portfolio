@@ -223,17 +223,17 @@ const configurationDiv = document.getElementById("configuration")
 if (hasGetUserMedia()) {
     //let videoFile = getSelectedVideo();
     //if ((videoFile != null) && (videoFile != ''))
-        //getTranscriptFromSRT(videoFile + '.srt');
+    //getTranscriptFromSRT(videoFile + '.srt');
 
-    
-    if (configurationDiv.getAttribute("startrecognizer")) { 
+
+    if (configurationDiv.getAttribute("startrecognizer")) {
         console.log("enabling camera automagically")
         enableCam()
     } else {
         enableWebcamButton = document.getElementById("webcamButton");
         enableWebcamButton.addEventListener("click", enableCam);
     }
-    
+
 }
 else {
     if (window.location.protocol != "https:")
@@ -362,44 +362,45 @@ async function predictWebcam() {
             });
             if (foundMatch) {
                 console.log("Match found: " + finalSign);
-                switch (finalSign) {
-                    case "yes":
-                        console.log("User signed 'yes'");
-                        location.assign(configurationDiv.getAttribute("nextpage"));
-                        break;
-                    case "no":
-                        console.log("User signed 'no'");
-                        if (confirm("Are you sure you want to exit the survey?")) {
-                            location.assign("newform.html");
-                        } else {
-                            console.log("User chose to stay on the survey");
-                            // Handle case where user decides to stay
-                            // Example: reset video or clear inputs
+                if (videoElement.currentTime >= halfwayPoint) {
+                    switch (finalSign) {
+                        case "yes":
+                            console.log("User signed 'yes'");
+                            location.assign(configurationDiv.getAttribute("nextpage"));
+                            break;
+                        case "no":
+                            console.log("User signed 'no'");
+                            if (confirm("Are you sure you want to exit the survey?")) {
+                                location.assign("newform.html");
+                            } else {
+                                console.log("User chose to stay on the survey");
+                                document.getElementById('video-overlay').currentTime = 0;
+                            }
+                            break;
+                        case "agreement":
+                            console.log("User signed 'agreement'");
+                            location.assign("initial.html");
+                            break;
+                        case "again":
+                            console.log("User signed 'again'");
                             document.getElementById('video-overlay').currentTime = 0;
-                        }
-                        break;
-                    case "agreement":
-                        console.log("User signed 'agreement'");
-                        location.assign("initial.html");
-                        break;
-                    case "again":
-                        console.log("User signed 'again'");
-                        document.getElementById('video-overlay').currentTime = 0;
-                        break;
-                    default:
-                        console.log("Unknown sign detected");
+                            break;
+                        default:
+                            console.log("Unknown sign detected");
+                    }
                 }
-                console.log("Resetting left and right arrays");
-                left = [];
-                right = [];
             }
-            else {
-                console.log("no matches :(");
-            }
-            loop_count = 0;
+            console.log("Resetting left and right arrays");
+            left = [];
+            right = [];
         }
-        loop_count++;
+        else {
+            console.log("no matches :(");
+        }
+        loop_count = 0;
     }
+    loop_count++;
+
     if (webcamRunning === true) {
         window.requestAnimationFrame(predictWebcam);
     }

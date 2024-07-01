@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
         video.play();
 
         const mediaRecorder = new MediaRecorder(stream, {
-          mimeType: "video/webm",
+          mimeType: "video/mp4",
         });
 
         recordButton = document.getElementById("record-button");
@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
             } 
         });
         mediaRecorder.addEventListener("stop", () => {
-            const blob = new Blob(recordedChunks, {type: "video/webm"});
+            const blob = new Blob(recordedChunks, {type: "video/mp4"});
             const url = URL.createObjectURL(blob);
             document.getElementById("record-button-save").hidden = false;
             video.srcObject = null;
