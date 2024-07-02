@@ -91,8 +91,8 @@ body {
     position: absolute;
     top: 667px;
     left: 808px;
-    width: 78px;
-    height: 50px;
+    width: 100px;
+    height: 75px;
     display: block;
 
 }
@@ -101,8 +101,8 @@ body {
     position: absolute;
     top: 650px;
     left: 800px;
-    width: 93px;
-    height: 84px;
+    width: 100px;
+    height: 75px;
 }
 
 #closed {
@@ -192,13 +192,80 @@ a {
 .record-button-fading {
     animation: fadeButton 2s infinite;
     animation-play-state: running;
-    color: white;
+    color: #00109E;
+    font-weight: 500;
+    font-style: normal;
+    font-size: 18px;
+    width: 109px;
+    height: 46px;
+    color: #FFFFFF;
+    border: none;
+    display: flex;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-block;
+    text-align: center;
+    line-height: 16px; /* Vertically center the text */
+    justify-content: center; /* Center text horizontally */
+    align-items: center; /* Center text vertically */
 }
 
-.record-button-stopped {
-    background-color: blue;
-    color: white;
+
+.record-button {
+    font-family: 'rig-sans', sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    font-size: 18px;
+    width: 109px;
+    height: 46px;
+    background-color: #00109E;
+    color: #FFFFFF;
+    border: none;
+    display: flex;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-block;
+    text-align: center;
+    line-height: 16px; /* Vertically center the text */
+    justify-content: center; /* Center text horizontally */
+    align-items: center; /* Center text vertically */
 }
+.record-button-stopped {
+    font-family: 'rig-sans', sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    font-size: 18px;
+    width: 109px;
+    height: 46px;
+    background-color: #00109E;
+    color: #FFFFFF;
+    border: none;
+    display: flex;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-block;
+    text-align: center;
+    line-height: 16px; /* Vertically center the text */
+    justify-content: center; /* Center text horizontally */
+    align-items: center; /* Center text vertically */
+}
+.record-button-save {font-family: 'rig-sans', sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    font-size: 18px;
+    width: 109px;
+    height: 46px;
+    background-color: #00109E;
+    color: #FFFFFF;
+    border: none;
+    display: flex;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-block;
+    text-align: center;
+    line-height: 16px; /* Vertically center the text */
+    justify-content: center; /* Center text horizontally */
+    align-items: center; /* Center text vertically */}
 
 /* Optional: Add some spacing */
 #video-box1, .side-container {
