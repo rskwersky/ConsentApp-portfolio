@@ -89,8 +89,8 @@ body {
 
 #closed {
     position: absolute;
-    top: 667px;
-    left: 808px;
+    top: 647px;
+    left: 1365px;
     width: 100px;
     height: 75px;
     display: block;
@@ -99,8 +99,8 @@ body {
 
 #open {
     position: absolute;
-    top: 650px;
-    left: 800px;
+    top: 630px;
+    left: 1357px;
     width: 100px;
     height: 75px;
 }
@@ -249,6 +249,27 @@ a {
     justify-content: center; /* Center text horizontally */
     align-items: center; /* Center text vertically */
 }
+
+.accept-button {
+    font-family: 'rig-sans', sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    font-size: 18px;
+    width: 109px;
+    height: 46px;
+    background-color: white;
+    color: #00109E;
+    border: none;
+    display: flex;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-block;
+    text-align: center;
+    line-height: 16px; /* Vertically center the text */
+    justify-content: center; /* Center text horizontally */
+    align-items: center; /* Center text vertically */
+
+}
 .record-button-save {font-family: 'rig-sans', sans-serif;
     font-weight: 500;
     font-style: normal;
@@ -350,6 +371,39 @@ a {
     max-width: 500px; 
 }
 
+#page-title {
+    font-family: 'rig-sans', sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    font-size: 25px;
+}
+
+.icons {
+    height: 75px;
+    width: 75px;
+    line-height: 50px;
+}
+.onboarding-container {
+    top: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.icon-text-pair {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.icon-text-pair img {
+    width: 50px; /* Adjust the size as needed */
+    height: 50px; /* Adjust the size as needed */
+}
+
+.icon-text-pair div {
+    font-size: 25px; /* Set text size to 25 pixels */
+}
 .next-button{
     position: absolute;
     bottom: 10px;
