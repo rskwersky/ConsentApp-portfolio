@@ -33,7 +33,7 @@ body {
 #signs {
     position: absolute;
     z-index: 10;
-    bottom: 35px;
+    bottom: 45px;
     left: 400px;
     font-family: 'rig-sans', sans-serif;
     font-weight: 500;
