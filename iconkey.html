@@ -28,9 +28,14 @@
                     <div class="glyph"><img src="assets/img/logo-light.svg" alt="Home logo"></div>
                     <b>Home</b><span>Return to the start</span>
                 </div>
+                <!-- shows the toggle as it currently appears: moon in light mode, sun in dark mode -->
                 <div class="key-tile">
-                    <div class="glyph"><img src="assets/img/darkmode.svg" alt="Dark mode button"></div>
-                    <b>Dark mode</b><span>Switch the theme</span>
+                    <div class="glyph">
+                        <img class="when-light" src="assets/img/darkmode.svg" alt="Dark mode button">
+                        <img class="when-dark" src="assets/img/lightmode.svg" alt="Light mode button">
+                    </div>
+                    <b class="when-light">Dark mode</b><b class="when-dark">Light mode</b>
+                    <span>Switch the theme</span>
                 </div>
                 <div class="key-tile">
                     <div class="glyph"><img src="assets/img/repeat.svg" alt="Repeat button"></div>

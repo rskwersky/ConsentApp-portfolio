@@ -662,6 +662,16 @@ body.dark-mode .key-tile {
     color: #151A43;
 }
 
+/* the theme tile shows whichever toggle is on screen: moon in light mode, sun in dark mode */
+.key-tile .when-dark,
+body.dark-mode .key-tile .when-light {
+    display: none;
+}
+
+body.dark-mode .key-tile .when-dark {
+    display: revert;
+}
+
 body.dark-mode .nav-button.done.active,
 body.dark-mode .nav-button.active {
     background-color: #151A43BF;
