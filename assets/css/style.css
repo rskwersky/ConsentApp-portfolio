@@ -62,19 +62,20 @@ body {
 }
 
 #video-box1 {
-    width: 1000px;
+    grid-area: 1 / 1; /* shares a grid cell with #video-overlay */
     height: 700px;
     background-color: #D9D9D9;
     border-radius: 18px;
-    flex: 1;
 }
+/* Stacked on top of #video-box1 and centered in it, at any window width. */
 #video-overlay {
+    grid-area: 1 / 1;
+    justify-self: center;
+    align-self: center;
     border-radius: 18px;
-    position: absolute;
-    top: 25px;
-    left: 145px;
-    width: 800px; /* Adjust as needed */
-    height: 600px; /* Adjust as needed */
+    width: min(800px, calc(100% - 60px));
+    height: auto;
+    aspect-ratio: 4 / 3;
 }
 
 #transcript-box {
@@ -87,10 +88,25 @@ body {
 
 }
 
+/* Sits in the right-hand grid column, over the top-right of #webcam-box
+   (10px column margin + 460px transcript + 20px gap = 490px down). */
+#eye-icon {
+    grid-area: 1 / 2;
+    align-self: start;
+    justify-self: end;
+    position: relative;
+    width: 108px;
+    height: 92px;
+    margin-top: 495px;
+    margin-right: 40px;
+    z-index: 10;
+    pointer-events: none;
+}
+
 #closed {
     position: absolute;
-    top: 647px;
-    left: 1365px;
+    top: 17px;
+    left: 8px;
     width: 100px;
     height: 75px;
     display: block;
@@ -99,8 +115,8 @@ body {
 
 #open {
     position: absolute;
-    top: 630px;
-    left: 1357px;
+    top: 0;
+    left: 0;
     width: 100px;
     height: 75px;
 }
@@ -162,11 +178,16 @@ a {
 }
 
 .box-container {
-    display: flex; 
+    display: grid;
+    grid-template-columns: minmax(0, 1000px) auto;
     justify-content: center;
-    align-items: flex-start; 
-    gap: 5px; 
-    max-width: calc(1000px + 400px + 20px); 
+    align-items: start;
+    column-gap: 5px;
+    width: 100%;
+    max-width: calc(1000px + 400px + 60px);
+}
+.side-container {
+    grid-area: 1 / 2;
 }
 
 /* Side container styling */
