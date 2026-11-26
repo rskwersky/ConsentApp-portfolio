@@ -5,9 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="https://use.typekit.net/lza3hhk.css">
-    <script type="module" src="./script.js"></script>
     <script type="text/javascript" src="./darkmode.js"></script>
-    <title>Onboarding</title>
+    <title>Icon Key</title>
 </head>
 <body>
     <div id="container1">
@@ -15,7 +14,8 @@
           <div id="menu-bar">
             <a href="newform.html"><img id="logo" src="assets/img/logo-light.svg"></a>
               <div id="consent-form-title">Consent Form for Hypoxia Study</div>
-              <div id="menu-bar-content"> 
+              <div id="menu-bar-content">
+                <img id="mode" src="assets/img/darkmode.svg">
                 <a href="newform.html"><button class="exit-button">exit survey</button></a>
               </div>
           </div>
@@ -23,25 +23,27 @@
         </div>
         <div class="onboarding-container">
             <div id="page-title">Icon Key</div>
-            <div class="icon-text-pair">
-                <img src="assets/img/logo-light.svg" alt="Home logo">
-                <div>Click on the logo to return to the home page</div>
-            </div>
-            <div class="icon-text-pair">
-                <img id="darklogo" src="assets/img/darkmode.svg" alt="Dark mode logo">
-                <div>Click on the dark mode symbol to switch to dark mode</div>
-            </div>
-            <div class="icon-text-pair">
-                <img src="assets/img/eye_closed.svg" alt="Closed eye logo">
-                <div>The closed eye symbol means the webcam is not ready to recognize signs</div>
-            </div>
-            <div class="icon-text-pair">
-                <img src="assets/img/eye_open.svg" alt="Open eye logo">
-                <div>The open eye symbol means the webcam is ready to recognize signs</div>
-            </div>
-            <div class="icon-text-pair">
-                <img id="darklogorepeat" src="assets/img/repeat.svg" alt="Repeat button logo">
-                <div>The repeat button restarts the video</div>
+            <div id="key-panel">
+                <div class="key-tile">
+                    <div class="glyph"><img src="assets/img/logo-light.svg" alt="Home logo"></div>
+                    <b>Home</b><span>Return to the start</span>
+                </div>
+                <div class="key-tile">
+                    <div class="glyph"><img src="assets/img/darkmode.svg" alt="Dark mode button"></div>
+                    <b>Dark mode</b><span>Switch the theme</span>
+                </div>
+                <div class="key-tile">
+                    <div class="glyph"><img src="assets/img/repeat.svg" alt="Repeat button"></div>
+                    <b>Repeat</b><span>Restart the video</span>
+                </div>
+                <div class="key-tile">
+                    <div class="glyph"><img src="assets/img/eye_closed.svg" alt="Closed eye"></div>
+                    <b>Not ready</b><span>Webcam isn’t reading signs yet</span>
+                </div>
+                <div class="key-tile">
+                    <div class="glyph"><img src="assets/img/eye_open.svg" alt="Open eye"></div>
+                    <b>Ready</b><span>Webcam is reading signs</span>
+                </div>
             </div>
         </div>
         <a href="onboarding4.html"><button class="back-button">Back</button></a>
