@@ -702,6 +702,36 @@ body.dark-mode #welcome {
     color: #E7EAFF;
 }
 
+/* Ending page (complete.html): logo, two-line thank-you, back to home */
+#container2.complete {
+    justify-content: flex-start;
+    padding-top: 120px;
+    line-height: normal;
+}
+
+#complete-message {
+    font-family: 'rig-sans', sans-serif;
+    font-weight: 500;
+    font-size: 40px;
+    line-height: 1.25;
+    text-align: center;
+    color: #010A52;
+    margin: 44px 0 32px;
+}
+
+.home-button {
+    padding: 0 22px;
+}
+
+body.dark-mode #complete-message {
+    color: #E7EAFF;
+}
+
+body.dark-mode .home-button {
+    background-color: #E7EAFF;
+    color: #151A43BF;
+}
+
 body.dark-mode #video-box, 
 body.dark-mode #video-box1, body.dark-mode #transcript-box,
 body.dark-mode #webcam-box {
