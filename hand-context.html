@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hand Context Shot</title>
+  <link rel="stylesheet" href="https://use.typekit.net/lza3hhk.css">
+  <!--
+    Portfolio capture page: the app's webcam box, cropped to the hand only (no face),
+    with or without the hand landmarks and the matching eye icon.
+
+      L      landmarks + open eye  <->  no landmarks + closed eye
+      Space  freeze / unfreeze (freeze once, then press L to get both shots of the same pose)
+      H      hide the hint text
+      ?src=assets/video/Yes.mp4   use a video file instead of the webcam
+  -->
+  <style>
+    :root { --grey: #D9D9D9; --navy: #00109E; --ink: #010A52; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      background: #FFFFFF; color: var(--ink);
+      font-family: 'rig-sans', system-ui, sans-serif;
+      display: grid; place-items: center; overflow: hidden;
+    }
+    video { display: none; }
+
+    /* the app's grey webcam panel, with the camera crop and eye beside it */
+    #panel {
+      position: relative;
+      width: min(1440px, 94vw);
+      aspect-ratio: 1440 / 800;
+      background: var(--grey);
+      border-radius: clamp(20px, 3vw, 44px);
+    }
+    #cam {
+      position: absolute; top: 9%; left: 19.5%;
+      height: 80%; aspect-ratio: 4 / 3;
+      background: #bdbdbd; display: block;
+    }
+    .eye {
+      position: absolute; top: 14%; left: 80%;
+      width: 18%; height: auto;
+    }
+    #eye-open { display: none; }
+    body.landmarks #eye-open { display: block; }
+    body.landmarks #eye-closed { display: none; }
+
+    #hint {
+      position: fixed; left: 16px; right: 16px; bottom: 14px;
+      font-size: 14px; color: #6b6f8f; text-align: center;
+    }
+    body.hide-hint #hint { display: none; }
+  </style>
+</head>
+<body>
+  <video id="webcam" autoplay playsinline muted></video>
+  <div id="panel">
+    <canvas id="cam"></canvas>
+    <img id="eye-closed" class="eye" src="assets/img/eye_closed.svg" alt="">
+    <img id="eye-open" class="eye" src="assets/img/eye_open.svg" alt="">
+  </div>
+  <div id="hint">Loading the hand model…</div>
+
+  <script type="module">
+    import { FilesetResolver, GestureRecognizer } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+
+    // Same joints and colors the app draws (script.js): yellow bones, blue points.
+    const BONES = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],
+                   [9,13],[13,14],[14,15],[15,16],[13,17],[0,17],[17,18],[18,19],[19,20]];
+    const BONE = "#FFD362", JOINT = "#3300FF";
+
+    const video = document.getElementById("webcam");
+    const canvas = document.getElementById("cam");
+    const ctx = canvas.getContext("2d");
+    const hint = document.getElementById("hint");
+    const HINT = "L: landmarks on/off  ·  Space: freeze  ·  H: hide this text";
+
+    let recognizer, result = null, frozen = false, crop = null, lastTime = -1;
+
+    addEventListener("keydown", e => {
+      if (e.code === "Space") { e.preventDefault(); frozen = !frozen; hint.textContent = (frozen ? "Frozen  ·  " : "") + HINT; }
+      if (e.key === "l" || e.key === "L") { document.body.classList.toggle("landmarks"); draw(); }
+      if (e.key === "h" || e.key === "H") document.body.classList.toggle("hide-hint");
+    });
+
+    function size() {
+      const r = canvas.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+      canvas.width = Math.round(r.width * dpr);
+      canvas.height = Math.round(r.height * dpr);
+      draw();
+    }
+    addEventListener("resize", size);
+
+    // A 4:3 crop around the hand (in video pixels), padded and smoothed so it doesn't jitter.
+    function targetCrop() {
+      const vw = video.videoWidth, vh = video.videoHeight;
+      if (!result?.landmarks?.length) return crop;
+      const pts = result.landmarks[0];
+      const xs = pts.map(p => p.x * vw), ys = pts.map(p => p.y * vh);
+      const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+      let w = Math.max(Math.max(...xs) - Math.min(...xs), (Math.max(...ys) - Math.min(...ys)) * 4 / 3) * 1.7;
+      w = Math.min(w, vw, vh * 4 / 3);
+      const h = w * 3 / 4;
+      return { x: Math.min(Math.max(cx - w / 2, 0), vw - w), y: Math.min(Math.max(cy - h / 2, 0), vh - h), w, h };
+    }
+
+    function draw() {
+      if (!video.videoWidth) return;
+      const t = targetCrop();
+      if (t) crop = crop && !frozen ? {
+        x: crop.x + (t.x - crop.x) * 0.2, y: crop.y + (t.y - crop.y) * 0.2,
+        w: crop.w + (t.w - crop.w) * 0.2, h: crop.h + (t.h - crop.h) * 0.2 } : (crop || t);
+      const c = crop || { x: 0, y: 0, w: video.videoWidth, h: video.videoHeight };
+      const W = canvas.width, H = canvas.height;
+
+      // mirrored, like the app's webcam box
+      ctx.save();
+      ctx.translate(W, 0); ctx.scale(-1, 1);
+      if (!frozen || !draw.still) {
+        ctx.drawImage(video, c.x, c.y, c.w, c.h, 0, 0, W, H);
+      } else {
+        ctx.drawImage(draw.still, 0, 0, W, H);
+      }
+      ctx.restore();
+
+      if (document.body.classList.contains("landmarks") && result?.landmarks) {
+        const s = W / 860;
+        for (const hand of result.landmarks) {
+          const p = hand.map(q => [W - ((q.x * video.videoWidth - c.x) / c.w) * W, ((q.y * video.videoHeight - c.y) / c.h) * H]);
+          ctx.strokeStyle = BONE; ctx.lineWidth = 9 * s; ctx.lineCap = "round";
+          for (const [a, b] of BONES) { ctx.beginPath(); ctx.moveTo(...p[a]); ctx.lineTo(...p[b]); ctx.stroke(); }
+          ctx.fillStyle = JOINT;
+          for (const [x, y] of p) { ctx.beginPath(); ctx.ellipse(x, y, 9 * s, 11 * s, 0, 0, Math.PI * 2); ctx.fill(); }
+        }
+      }
+    }
+
+    function loop() {
+      if (!frozen && video.readyState >= 2 && video.currentTime !== lastTime) {
+        lastTime = video.currentTime;
+        result = recognizer.recognizeForVideo(video, performance.now());
+        draw.still = null;
+        draw();
+      } else if (frozen && !draw.still) {
+        // keep the exact frozen pixels so toggling landmarks shows the same frame
+        const off = document.createElement("canvas");
+        off.width = canvas.width; off.height = canvas.height;
+        const o = off.getContext("2d");
+        const c = crop || { x: 0, y: 0, w: video.videoWidth, h: video.videoHeight };
+        o.drawImage(video, c.x, c.y, c.w, c.h, 0, 0, off.width, off.height);
+        draw.still = off;
+        draw();
+      }
+      requestAnimationFrame(loop);
+    }
+
+    async function start() {
+      try {
+        const vision = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+        recognizer = await GestureRecognizer.createFromOptions(vision, {
+          baseOptions: { modelAssetPath: "gesture_recognizer.task" }, runningMode: "VIDEO", numHands: 1,
+        });
+      } catch (err) { hint.textContent = "Couldn't load the hand model: " + err.message; return; }
+
+      const src = new URLSearchParams(location.search).get("src");
+      try {
+        if (src) { video.src = src; video.loop = true; }
+        else video.srcObject = await navigator.mediaDevices.getUserMedia({ video: { width: 1920, height: 1080 } });
+        await video.play();
+      } catch (err) { hint.textContent = "Camera unavailable: " + err.message + ". Open this page in Chrome or Safari and allow the camera."; return; }
+
+      hint.textContent = HINT;
+      size();
+      loop();
+    }
+    start();
+  </script>
+</body>
+</html>

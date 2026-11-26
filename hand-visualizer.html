@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hand Visualizer</title>
+  <link rel="stylesheet" href="https://use.typekit.net/lza3hhk.css">
+  <style>
+    :root {
+      --bg: #020311;
+      --bone: #FFD362;
+      --joint: #E7EAFF;
+      --tip: #F2AE00;
+      --text: #E7EAFF;
+      --muted: rgba(231, 234, 255, 0.55);
+      --panel: rgba(21, 26, 67, 0.75);
+      --bar: #00109E;
+      --bar-top: #FFD362;
+    }
+    body[data-bg="light"] {
+      --bg: #E7EAFF;
+      --bone: #00109E;
+      --joint: #010A52;
+      --tip: #F2AE00;
+      --text: #010A52;
+      --muted: rgba(1, 10, 82, 0.55);
+      --panel: rgba(255, 255, 255, 0.8);
+      --bar: #B9C0F5;
+      --bar-top: #00109E;
+    }
+    body[data-bg="white"] {
+      --bg: #FFFFFF;
+      --bone: #00109E;
+      --joint: #010A52;
+      --tip: #F2AE00;
+      --text: #010A52;
+      --muted: rgba(1, 10, 82, 0.55);
+      --panel: rgba(231, 234, 255, 0.8);
+      --bar: #B9C0F5;
+      --bar-top: #00109E;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; overflow: hidden; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'rig-sans', system-ui, sans-serif;
+    }
+    canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; }
+    video { display: none; }
+
+    #controls {
+      position: fixed; top: 16px; left: 16px; right: 16px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      z-index: 2;
+    }
+    #controls button {
+      font: inherit; font-size: 14px;
+      padding: 8px 14px; border-radius: 10px; cursor: pointer;
+      border: 2px solid var(--bone); background: var(--panel); color: var(--text);
+    }
+    #controls button[aria-pressed="true"] { background: var(--bone); color: var(--bg); }
+    #hint { font-size: 13px; color: var(--muted); margin-left: 4px; }
+
+    #labels {
+      position: fixed; right: 16px; bottom: 16px; z-index: 2;
+      display: flex; gap: 8px;
+    }
+    .hand-card {
+      width: 180px; padding: 9px 11px; border-radius: 12px;
+      background: var(--panel); backdrop-filter: blur(6px);
+    }
+    .hand-card h3 { margin: 0 0 2px; font-size: 9px; font-weight: 400; color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
+    .hand-card .top { font-size: 15px; margin-bottom: 6px; min-height: 18px; }
+    .row { display: grid; grid-template-columns: 92px 1fr 26px; white-space: nowrap; gap: 5px; align-items: center; font-size: 9.5px; margin: 2px 0; }
+    .track { height: 5px; border-radius: 3px; background: rgba(127, 127, 127, 0.18); overflow: hidden; }
+    .fill { height: 100%; width: 0; background: var(--bar); border-radius: 4px; transition: width 80ms linear; }
+    .row.best .fill { background: var(--bar-top); }
+    .row.best { font-weight: 600; }
+    .pct { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    #status {
+      position: fixed; inset: 0; display: grid; place-items: center;
+      font-size: 18px; color: var(--muted); z-index: 1; pointer-events: none; text-align: center; padding: 16px;
+    }
+    body.hide-ui #controls { display: none; }
+    body.no-labels #labels { display: none; }
+
+    @media (max-width: 640px) {
+      #labels { left: 16px; right: 16px; bottom: 16px; flex-direction: column; }
+      .hand-card { width: auto; }
+    }
+  </style>
+</head>
+<body data-bg="dark">
+  <video id="webcam" autoplay playsinline muted></video>
+  <canvas id="stage"></canvas>
+  <div id="status">Loading the hand model…</div>
+
+  <div id="controls">
+    <button id="btn-bg">Background: dark</button>
+    <button id="btn-fit" aria-pressed="true">Fit to hand</button>
+    <button id="btn-numbers" aria-pressed="false">Point numbers</button>
+    <button id="btn-labels" aria-pressed="true">Labels</button>
+    <button id="btn-freeze" aria-pressed="false">Freeze (space)</button>
+    <span id="hint">H hides these buttons for a clean screenshot</span>
+  </div>
+
+  <div id="labels"></div>
+
+  <script type="module">
+    import { FilesetResolver, GestureRecognizer } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+
+    // Labels the custom model was trained on (from labels.txt inside gesture_recognizer.task).
+    const LABELS = ["yes", "no_open", "no_closed", "again_d", "again_nd", "agreement", "None"];
+    const NICE = { yes: "YES", no_open: "NO (open)", no_closed: "NO (closed)", again_d: "AGAIN (dom.)", again_nd: "AGAIN (non-dom.)", agreement: "CONSENT", None: "none" };
+
+    // The 21 MediaPipe hand points, joined into the hand's bones.
+    const BONES = [
+      [0, 1], [1, 2], [2, 3], [3, 4],          // thumb
+      [0, 5], [5, 6], [6, 7], [7, 8],          // index
+      [9, 10], [10, 11], [11, 12],             // middle
+      [13, 14], [14, 15], [15, 16],            // ring
+      [0, 17], [17, 18], [18, 19], [19, 20],   // pinky
+      [5, 9], [9, 13], [13, 17],               // palm
+    ];
+    const TIPS = new Set([4, 8, 12, 16, 20]);
+
+    const video = document.getElementById("webcam");
+    const canvas = document.getElementById("stage");
+    const ctx = canvas.getContext("2d");
+    const status = document.getElementById("status");
+    const labelsEl = document.getElementById("labels");
+
+    let fit = true, view = null; // view = smoothed zoom {s, cx, cy} for "Fit to hand"
+    let showNumbers = false, frozen = false, recognizer, last = null, lastVideoTime = -1;
+    const BGS = ["dark", "light", "white"];
+
+    // ---- controls ----
+    const btnBg = document.getElementById("btn-bg");
+    btnBg.onclick = () => {
+      const next = BGS[(BGS.indexOf(document.body.dataset.bg) + 1) % BGS.length];
+      document.body.dataset.bg = next;
+      btnBg.textContent = "Background: " + next;
+      draw();
+    };
+    const toggle = (id, fn) => {
+      const b = document.getElementById(id);
+      b.onclick = () => { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on); fn(on); };
+      return b;
+    };
+    toggle("btn-numbers", on => { showNumbers = on; draw(); });
+    toggle("btn-fit", on => { fit = on; view = null; draw(); });
+    toggle("btn-labels", on => document.body.classList.toggle("no-labels", !on));
+    const btnFreeze = toggle("btn-freeze", on => { frozen = on; });
+    addEventListener("keydown", e => {
+      if (e.code === "Space") { e.preventDefault(); btnFreeze.click(); }
+      if (e.key === "h" || e.key === "H") document.body.classList.toggle("hide-ui");
+    });
+
+    // ---- canvas sizing (sharp on retina) ----
+    function resize() {
+      const dpr = devicePixelRatio || 1;
+      canvas.width = innerWidth * dpr;
+      canvas.height = innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
+    }
+    addEventListener("resize", resize);
+
+    // Fit the camera frame inside the window (like object-fit: contain), mirrored like a mirror.
+    function toScreen(p) {
+      const vw = video.videoWidth || 1280, vh = video.videoHeight || 720;
+      const s = Math.min(innerWidth / vw, innerHeight / vh);
+      const w = vw * s, h = vh * s, ox = (innerWidth - w) / 2, oy = (innerHeight - h) / 2;
+      return [ox + (1 - p.x) * w, oy + p.y * h, s];
+    }
+
+    function draw() {
+      const css = getComputedStyle(document.body);
+      ctx.fillStyle = css.getPropertyValue("--bg");
+      ctx.fillRect(0, 0, innerWidth, innerHeight);
+      if (!last || !last.landmarks) return;
+
+      const bone = css.getPropertyValue("--bone"), joint = css.getPropertyValue("--joint"), tip = css.getPropertyValue("--tip");
+      let hands = last.landmarks.map(h => h.map(toScreen));
+
+      // "Fit to hand": zoom so the hands fill about 60% of the window, centered.
+      // The zoom is smoothed between frames so it doesn't jitter.
+      if (fit && hands.length) {
+        const all = hands.flat();
+        const xs = all.map(p => p[0]), ys = all.map(p => p[1]);
+        const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+        const target = {
+          s: Math.min(0.6 * innerWidth / Math.max(maxX - minX, 1), 0.6 * innerHeight / Math.max(maxY - minY, 1), 6),
+          cx: (minX + maxX) / 2, cy: (minY + maxY) / 2,
+        };
+        const k = view ? 0.15 : 1;
+        view = view ? { s: view.s + (target.s - view.s) * k, cx: view.cx + (target.cx - view.cx) * k, cy: view.cy + (target.cy - view.cy) * k } : target;
+        hands = hands.map(h => h.map(([x, y]) => [innerWidth / 2 + (x - view.cx) * view.s, innerHeight / 2 + (y - view.cy) * view.s]));
+      }
+
+      for (const pts of hands) {
+        // Scale stroke widths with the hand's size on screen.
+        const span = Math.hypot(pts[0][0] - pts[9][0], pts[0][1] - pts[9][1]);
+        const lw = Math.max(3, span * 0.045), r = Math.max(4, span * 0.04);
+
+        ctx.lineCap = "round";
+        ctx.strokeStyle = bone;
+        ctx.lineWidth = lw;
+        for (const [a, b] of BONES) {
+          ctx.beginPath();
+          ctx.moveTo(pts[a][0], pts[a][1]);
+          ctx.lineTo(pts[b][0], pts[b][1]);
+          ctx.stroke();
+        }
+        pts.forEach(([x, y], i) => {
+          ctx.beginPath();
+          ctx.arc(x, y, TIPS.has(i) ? r * 1.35 : r, 0, Math.PI * 2);
+          ctx.fillStyle = TIPS.has(i) ? tip : joint;
+          ctx.fill();
+          if (showNumbers) {
+            ctx.font = `${Math.max(11, r * 2.2)}px rig-sans, system-ui, sans-serif`;
+            ctx.fillStyle = joint;
+            ctx.fillText(String(i), x + r * 1.8, y - r * 1.2);
+          }
+        });
+      }
+    }
+
+    function renderLabels() {
+      if (!last || !last.gestures || last.gestures.length === 0) {
+        labelsEl.innerHTML = `<div class="hand-card"><h3>No hand in view</h3><div class="top">—</div></div>`;
+        return;
+      }
+      labelsEl.innerHTML = last.gestures.map((cats, i) => {
+        // MediaPipe's handedness assumes a mirrored image, so swap it to match what the viewer sees.
+        const side = last.handedness[i][0].categoryName === "Left" ? "Right hand" : "Left hand";
+        // The recognizer only reports its top label per hand, so only that row gets a confidence bar.
+        const best = cats[0]?.categoryName;
+        const score = Math.max(0, cats[0]?.score ?? 0);
+        const rows = LABELS.map(l => {
+          const on = l === best;
+          return `
+          <div class="row ${on ? "best" : ""}">
+            <span>${NICE[l]}</span>
+            <div class="track"><div class="fill" style="width:${on ? (score * 100).toFixed(1) : 0}%"></div></div>
+            <span class="pct">${on && score > 0 ? Math.round(score * 100) + "%" : ""}</span>
+          </div>`;
+        }).join("");
+        return `<div class="hand-card"><h3>${side}</h3><div class="top">${NICE[best] ?? best}</div>${rows}</div>`;
+      }).join("");
+    }
+
+    function loop() {
+      if (!frozen && video.readyState >= 2 && video.currentTime !== lastVideoTime) {
+        lastVideoTime = video.currentTime;
+        last = recognizer.recognizeForVideo(video, performance.now());
+        draw();
+        renderLabels();
+      }
+      requestAnimationFrame(loop);
+    }
+
+    async function start() {
+      resize();
+      try {
+        const vision = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+        recognizer = await GestureRecognizer.createFromOptions(vision, {
+          baseOptions: { modelAssetPath: "gesture_recognizer.task" },
+          runningMode: "VIDEO",
+          numHands: 2,
+        });
+      } catch (err) {
+        status.textContent = "Couldn't load the hand model: " + err.message;
+        return;
+      }
+      // ?src=assets/video/Yes.mp4 tracks a video file instead of the webcam.
+      const src = new URLSearchParams(location.search).get("src");
+      status.textContent = src ? "Loading video…" : "Allow camera access to start. The camera feed is never shown.";
+      try {
+        if (src) {
+          video.src = src;
+          video.loop = true;
+          await video.play();
+        } else {
+          video.srcObject = await navigator.mediaDevices.getUserMedia({ video: { width: 1280, height: 720 } });
+          await video.play();
+        }
+      } catch (err) {
+        status.textContent = "Camera unavailable: " + err.message + ". Open this page in Chrome or Safari and allow the camera.";
+        return;
+      }
+      status.textContent = "";
+      renderLabels();
+      loop();
+    }
+    start();
+  </script>
+</body>
+</html>
