@@ -592,6 +592,16 @@ body.dark-mode .nav-button.done {
     border: 3px solid #E7EAFF;
 }
 
+/* The current section is both .done and .active; without this, the .done rule above
+   wins and the current section looks the same as finished ones. Use the same amber
+   outline as light mode so it stands out. */
+body.dark-mode .nav-button.done.active,
+body.dark-mode .nav-button.active {
+    background-color: #151A43BF;
+    color: #E7EAFF;
+    border: 4px solid #F2AE00;
+}
+
 body.dark-mode #header {
     background-color: #151A43BF;
 }
